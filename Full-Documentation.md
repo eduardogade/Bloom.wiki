@@ -1,5 +1,3 @@
-# Full Documentation
-
 This page shows a full documentation on all the functions of this repository.
 With the tools from this repository you can re-create the plots of Gothe et al. paper:
 
