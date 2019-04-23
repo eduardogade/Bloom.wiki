@@ -18,7 +18,7 @@ This program takes the following parameters:
 - `--tssExt`: The size, in bp, of promoter regions. The original was set to 2Kbp.
 - `--bamCount`: The total number of valid reads in the BAM file containing the signal to plot.
 - `--aliasFileName`: File containing gene aliases. For more information see bellow.
-- `--genesFileName`: A file containing the location of genes. In this particular case the format has to be ENCODE's refseq table.
+- `--genesFileName`: A file containing the location of genes. In this particular case the format has to be UCSC's refseq table.
 - `--expressionList`: A plain text (tab-separated) file containing the genes in the first column and their expression in the second column.
 - `--bamFileName`: A BAM file containing the signal in which the meta-plot will be calculated.
 - `--temp`: Temporary location to aid in the execution.
@@ -76,13 +76,19 @@ This program takes the following parameters:
 
 - `--region-type`: The type of CTCF file generated. This option is important to ensure a correct and fast analysis. This flag can be one of the followings:
 
-...O_FR: The `--ctcf-file` overlaps active genes whose promoters are upstream of the CTCF. Forward & reverse strand.
-....I_FR: The `--ctcf-file` overlaps active genes whose promoters are downstream of the CTCF. Forward & reverse strand.
-....IO_FR: The `--ctcf-file` overlaps active genes whose promoters are downstream & upstream of the CTCF. Forward & reverse strand.
-....IO_F: The `--ctcf-file` overlaps active genes whose promoters are downstream & upstream of the CTCF. Only in the forward strand.
-....IO_R: The `--ctcf-file` overlaps active genes whose promoters are downstream & upstream of the CTCF. Only in the reverse strand.
-....intergenic: The `--ctcf-file` does not overlap genes or promoters.
-....inactive: The `--ctcf-file` overlaps inactive genes.
+  _O_FR_: The `--ctcf-file` overlaps active genes whose promoters are upstream of the CTCF. Forward & reverse strand.
+
+  _I_FR_: The `--ctcf-file` overlaps active genes whose promoters are downstream of the CTCF. Forward & reverse strand.
+
+  _IO_FR_: The `--ctcf-file` overlaps active genes whose promoters are downstream & upstream of the CTCF. Forward & reverse strand.
+
+  _IO_F_: The `--ctcf-file` overlaps active genes whose promoters are downstream & upstream of the CTCF. Only in the forward strand.
+
+  _IO_R_: The `--ctcf-file` overlaps active genes whose promoters are downstream & upstream of the CTCF. Only in the reverse strand.
+
+  _intergenic_: The `--ctcf-file` does not overlap genes or promoters.
+
+  _inactive_: The `--ctcf-file` overlaps inactive genes.
 
 - `--alias-file`: File containing gene aliases. For more information see bellow.
 - `--gene-file`: A simple BED file containing the location of genes.
@@ -98,32 +104,30 @@ In this section we will describe in details common file types and how they shoul
 
 ## Alias file:
 
-Placeholder.
+The alias file represents a resource on different gene nomenclatures.
+The alias file contains three tab-separated columns. The first column contains the gene name in _ENSEMBL_ID_. The second column contains the human-readable _gene symbol_ (gene name, such as 'CTCF') preferred to be displayed in plots. And the third column contains a _'&'-separated list_ containing all the possible identifiers (aliases) for that gene in different databases. A very complete version for the human genome (version hg19) can be find in the 'data' folder of this repository. 
 
 ## Chromosome sizes:
 
-Placeholder.
+The chromosome sizes file is a tab-separated file containing the chromosome names in the first column and the length of that chromosome in bps in the second column. An example (without the chromosomes Y and M; and contigs) can be found in the 'data' folder of this repository.
 
-## Bed files:
+## BED, BAM and BIGWIG files:
 
-Placeholder.
+The following link explains these files in details: [UCSC Genomic Formats](http://genome.ucsc.edu/FAQ/FAQformat.html)
 
-## Bam files:
+## UCSC's Refseq genes:
 
-Placeholder.
+To generate this file containing the refseq genes and their locations with the correct columns that will be recognized by this tool please visit:
 
-## Bigwig files:
+[UCSC Table Browser](http://genome.ucsc.edu/cgi-bin/hgTables)
 
-Placeholder.
-
-## ENCODE's Refseq genes:
-
-Placeholder.
+In the field called "table" please put "RefSeq All (ncbiRefSeq)" and then simply click in the button "get output".
 
 # Further help, comments, questions and bug report
 
 For further help, comments, questions and reporting any bug in the code, please send an email to the bioinformatician in charge of this repository: 
 
 Dr. Eduardo Gade Gusmao
+
 eduardogade@gmail.com
 
