@@ -16,48 +16,26 @@ This program takes the following parameters:
 
 - --nBins: Number of bins in which the meta-plot region (6Kbp) is going to be divided to average the signal. The original was set to 15.
 - --tssExt: The size, in bp, of promoter regions. The original was set to 2Kbp.
-- placeholder: placeholder.
-- placeholder: placeholder.
-- placeholder: placeholder.
-- placeholder: placeholder.
-- placeholder: placeholder.
-- placeholder: placeholder.
-- placeholder: placeholder.
-
-  parser.add_option("", dest="nBins", type="int", metavar="INT", default=15, help=(""))
-  parser.add_option("", dest="tssExt", type="int", metavar="INT", default=3000, help=(""))
-  parser.add_option("--bamCount", dest="bamCount", type="int", metavar="INT", default=1000000, help=("The total number of reads in the BAM file containing the signal to plot."))
-  parser.add_option("--aliasFileName", dest="aliasFileName", type="string", metavar="FILE", default=None, help=("File containing gene aliases."))
-  parser.add_option("--genesFileName", dest="genesFileName", type="string", metavar="FILE", default=None, help=("A file containing the location of genes. In this particular case the format has to be ENCODE's refseq table."))
-  parser.add_option("--expressionList", dest="expListFileName", type="string", metavar="FILE", default=None, help=("A plain text (tab-separated) file containing the genes in the first column and their expression in the second column."))
-  parser.add_option("--bamFileName", dest="bamFileName", type="string", metavar="FILE", default=None, help=("A BAM file containing the signal in which the meta-plot will be calculated."))
-  parser.add_option("--temp", dest="tempLocation", type="string", metavar="PATH", default=None, help=("Temporary location to aid in the execution."))
-  parser.add_option("--outputFileName", dest="outputFileName", type="string", metavar="FILE", default=None, help=("Output file name."))
-
+- --bamCount: The total number of valid reads in the BAM file containing the signal to plot.
+- --aliasFileName: File containing gene aliases. For more information see bellow.
+- --genesFileName: A file containing the location of genes. In this particular case the format has to be ENCODE's refseq table.
+- --expressionList: A plain text (tab-separated) file containing the genes in the first column and their expression in the second column.
+- --bamFileName: A BAM file containing the signal in which the meta-plot will be calculated.
+- --temp: Temporary location to aid in the execution.
+- --outputFileName: Output file name.
 
 ## Correlation between double strand breaks and genomic / epigenetic / regulatory features:
 
 This program creates scatterplots and lineplots with the correlation of user-defined
 features and DSBs. This program takes the following parameters:
 
-- placeholder: placeholder.
-- placeholder: placeholder.
-- placeholder: placeholder.
-- placeholder: placeholder.
-- placeholder: placeholder.
-- placeholder: placeholder.
-- placeholder: placeholder.
-- placeholder: placeholder.
-- placeholder: placeholder.
-
-  parser.add_option("--half-ext", dest="half_ext", type="int", metavar="INT", default=500, help=("Half the distance (in bp) from the middle of the feature to calculate the correlation."))
-  parser.add_option("--regions", dest="feature_summit_file_name", type="string", metavar="FILE", default=None, help=("A file containing the regions in which the features will be centered at to calculate the correlation."))
-  parser.add_option("--signal-label-list", dest="bam_names", type="string", metavar="NAME_1[,NAME_2,...,NAME_N]", default=None, help=("A comma-separated list of labels for each signal (features) to be plot."))
-  parser.add_option("--signal-count-list", dest="bam_counts", type="string", metavar="INT_1[,INT_2,...,INT_N]", default=None, help=("A comma-separated list containing the total read count of each signal's (features's) BAM file."))
-  parser.add_option("--signal-file-list", dest="bam_list", type="string", metavar="FILE_1[,FILE_2,...,FILE_N]", default=None, help=("A comma-separated list of BAM files for each signal (features) to be plot."))
-  parser.add_option("--temp", dest="temp_location", type="string", metavar="PATH", default=None, help=("Temporary location to aid in the execution."))
-  parser.add_option("--output-file", dest="output_file_name", type="string", metavar="FILE", default=None, help=("Output file name."))
-
+- `--half-ext`: Half the distance (in bp) from the middle of the feature to calculate the correlation.
+- `--regions`: A file containing the regions in which the features will be centered at to calculate the correlation.
+- `--signal-label-list`: A comma-separated list of labels for each signal (features) to be plot.
+- `--signal-count-list`: A comma-separated list containing the total read count of each signal's (features's) BAM file.
+- `--signal-file-list`: A comma-separated list of BAM files for each signal (features) to be plot.
+- `--temp`: Temporary location to aid in the execution.
+- `--output-file`: Output file name.
 
 ## Heatmaps of genomic / epigenetic and regulatory features ordered by double strand break intensity:
 
